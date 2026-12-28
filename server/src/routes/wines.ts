@@ -125,8 +125,11 @@ router.put(
           type: type as any,
           imageUrl,
           notes: notes?.trim() || null,
-          drinkWindow: drinkWindow?.trim() || null,
-          marketValue: marketValue?.trim() || null,
+          // Without user-provided insights the AI pass below refreshes these;
+          // keep the stored values until it succeeds so a failed AI call
+          // does not wipe them.
+          drinkWindow: userProvidedInsights ? drinkWindow?.trim() || null : existing.drinkWindow,
+          marketValue: userProvidedInsights ? marketValue?.trim() || null : existing.marketValue,
         },
       });
 
